@@ -1,0 +1,19 @@
+step,action,rows_affected
+Load,Loaded raw export: library_survey_final_raw.csv,84
+Rename,Removed empty extra column; renamed 15 long question columns to short names,84
+Remove rows,Removed respondents who did not consent,1
+Remove rows,"Checked for pilot/test rows: none removed. The form is anonymous, so pilot responses cannot be told apart from real ones; their answers are valid survey data and were kept",0
+Data types,timestamp to datetime; satisfaction columns to numbers; level to ordered category,83
+Data types,Created visits_num (0 to 5) and eresource_num (0 to 3) from text answers,83
+Standardise,Trimmed spaces; department set to Title Case,83
+Standardise,Corrected department spellings using DEPT_FIXES,5
+Standardise,Set invalid department answers ('.' and 'Labubu') to missing,2
+Missing values,Filled blank department with Not provided (question added later),14
+Missing values,Filled blank purpose with Not answered,0
+Missing values,Filled blank visit_days with Not answered,1
+Missing values,Filled blank visit_time with Not answered,0
+Missing values,Filled blank hours_per_visit with Not answered,0
+Missing values,Filled blank reasons_not_using with Not answered,12
+Outliers,Checked satisfaction values are within 1 to 5,83
+Duplicates,"Checked for identical rows (reported, not removed)",0
+New column,Created frequent_user = Yes if 3 or more visits a week,83
